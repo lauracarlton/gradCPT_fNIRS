@@ -12,6 +12,11 @@ Set the locations in [`config/paths.yaml`](config/paths.yaml).
 ```
 The head model and parcellation are downloaded by cedalion on first use.
 
+## Software
+The analysis was run with [cedalion](https://github.com/ibs-lab/cedalion) at commit
+[`730c3e2`](https://github.com/ibs-lab/cedalion/commit/730c3e2478340fbf9b581e0cfcb56232f4b0143a) (dev branch, 2026-10-13;
+version 26.8.0rc3.dev12). `environment.yml` installs exactly this commit, and pins the other main packages.
+
 ## Run
 ```bash
 conda env create -f environment.yml && conda activate gradcpt

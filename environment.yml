@@ -19,4 +19,5 @@ dependencies:
   - pip:
       - statsmodels==0.14.4
       - snirf==0.8.0
-      - git+https://github.com/ibs-lab/cedalion.git@730c3e2
+      # the cedalion version of the published analysis (dev branch, 2026-10-13; reports itself as 26.8.0rc3.dev12)
+      - git+https://github.com/ibs-lab/cedalion.git@730c3e2478340fbf9b581e0cfcb56232f4b0143a
