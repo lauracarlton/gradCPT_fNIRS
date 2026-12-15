@@ -63,7 +63,6 @@ of the published run: `<output_dir>/figures/compiled/README.md`. Every figure sc
 * **Bad channels** are too dark, saturated, or flat (near-constant optical density: saturated detectors below the
   saturation threshold, in 4 subjects). SNR and scalp coupling are not criteria (the scalp coupling index rates the flat
   channels as good); noisy channels get less weight through their measurement variance.
-* **Evoked-response group maps** are DerSimonian-Laird weighted; in some parcels one subject has more than half the weight.
 * **fNIRS runs** whose events file holds no trials are left out (sub-662 run-01: no behavioural data).
-* **fMRI runs.** Duplicate runs in the source table and runs with a pause of 30 s or more are left out (`dataset.yaml`).
+* **fMRI runs.** Runs with a pause of 30 s or more are left out (`dataset.yaml`).
 * **Permutation p-values** flip the sign of the fNIRS subjects' maps; one-sided (H1: r > 0).
