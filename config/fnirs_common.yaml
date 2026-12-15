@@ -1,0 +1,41 @@
+# fNIRS settings shared by the evoked-response and the VTC analysis.
+channels:
+  amp_repair_median_len: 1   # median filter length of the amplitude repair (1 = no filter)
+  od_floor: 1.0e-18          # NaN optical density is replaced by this
+  # a channel is bad in a run if its mean amplitude (V) is, at either wavelength, below min_amp_V or at / above max_amp_V
+  min_amp_V: 1.0e-5          # too dark
+  max_amp_V: 0.84            # saturated
+  # ... or if the variance of its optical-density time differences, before motion correction and filtering, is below
+  # flat_var at either wavelength: a near-constant signal (saturated detectors below max_amp_V; sub-629, 634, 636, 637)
+  flat_var: 1.0e-7
+
+image_recon:
+  recon_mode: mua2conc       # reconstruct absorption per wavelength, then convert to HbO / HbR
+  # measurement variance c_meas of a channel = variance of the time differences of its optical density
+  noise:
+    rule: group              # fixed: c_meas of the analysed (filtered) OD, floor min_var and alpha_meas below
+                             # group: c_meas of the OD before the band-pass; floor and alpha_meas from all subjects
+                             #        pooled (scripts/02_fnirs_noise_model.py), one pair per preprocessing branch
+                             # run:   as group, but floor and alpha_meas computed from each run on its own
+    floor_percentile: 10     # group / run: floor = this percentile of the good channels' c_meas (both wavelengths)
+    alpha_K: 0.01            # group / run: alpha_meas = K / median(c_meas)   (cedalion.dot.estimate_alpha_meas)
+  alpha_meas: 1.0e+4         # measurement regularisation (rule: fixed)
+  alpha_spatial: 1.0e-3      # spatial (depth) regularisation
+  lambda_R: 1.0e-6           # scales only the posterior variance in this cedalion version
+  bad_channel_var: 10.0      # measurement variance given to bad channels ...
+  bad_channel_value: 0       # ... and their optical density
+  min_var: 1.0e-7            # floor of the measurement variance (rule: fixed)
+
+# Which vertices, parcels and networks the probe sees
+selection:
+  wavelength: 850            # nm, wavelength of the summed sensitivity
+  sensitivity_thresh: -2     # a vertex is sensitive if log10(summed sensitivity) exceeds this
+  min_parcel_frac: 0.25      # parcel: at least this fraction of its vertices sensitive
+  min_network_parcels: 10    # network: at least this many kept parcels
+
+# Subject-specific coverage
+coverage:
+  min_good_frac: 0.7         # vertex valid: good channels hold >= 70 % of its summed squared sensitivity, every run, both wavelengths
+  min_valid_vertices: 10     # parcel covered in a subject: at least this many valid vertices ...
+  min_parcel_frac: 0.25      # ... that are at least this fraction of the parcel
+  min_subjects: 11           # parcel kept in the group: covered in at least 11 of 22 subjects

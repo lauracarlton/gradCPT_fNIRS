@@ -1,0 +1,7 @@
+# The only file you need to edit. Relative paths below are relative to fnirs_root.
+# (Optional: values in config/paths_local.yaml, which git ignores, override these.)
+paths:
+  fnirs_root: /path/to/gradCPT_paper_BIDS      # BIDS: sub-XXX/nirs/*_nirs.snirf, *_events.tsv
+  fmri_root: /path/to/gradCPT_fMRI             # sub-XXX/*_parcelTS.mat, *_events.tsv, *_info.json; parcel_labels.mat
+  adot_file: derivatives/fw/probe/Adot.nc      # forward model (sensitivity matrix)
+  output_dir: derivatives/gradcpt_paper        # everything this code writes

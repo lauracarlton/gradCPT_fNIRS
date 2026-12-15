@@ -1,0 +1,7 @@
+# Evoked responses: FIG4, FIG5, FIG7, FIGS_* (event-based GLM; the same model for fNIRS and fMRI)
+evoked:
+  fnirs_preprocessing: {tddr: false, fmin_hz: 0, fmax_hz: 0}   # none: AR-IRLS handles noise and motion
+  noise_model: ar_irls
+  drift_order: 3             # Legendre polynomials per run
+  global_signal: true        # mean over the fitted parcels, one regressor per run
+  hrf_basis: {t_pre_s: 2, t_post_s: 18, t_delta_s: 1, t_std_s: 1}   # consecutive Gaussians

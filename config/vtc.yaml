@@ -1,0 +1,7 @@
+# Relation of the parcel time series to the variance time course: FIG3
+vtc:
+  fnirs_preprocessing: {tddr: true, fmin_hz: 0.01, fmax_hz: 0.5}   # motion correction + band-pass
+  lags_s: {min: 0, max: 7, step: 1}   # the VTC is delayed by each lag
+  flat_tail_tol: 1.0e-8      # samples outside the (delayed) VTC are cropped (equal to its end values within this)
+  # statistic: Spearman rho -> Fisher z per subject, variance 1.06 / (n_eff - 3) (n_eff: Bartlett);
+  # group: DerSimonian-Laird random effects, t = mean / SE

@@ -1,0 +1,18 @@
+# Who is analysed, and how the behaviour is turned into the VTC.
+subjects:
+  task: gradCPT
+  # 34 fNIRS subjects in the dataset, 12 excluded -> 22 analysed
+  fnirs_exclude: [sub-641, sub-644, sub-655, sub-657, sub-658, sub-671, sub-673, sub-733, sub-746, sub-755, sub-763, sub-764]
+  # 72 fMRI subjects; the tune-out rule below removes sub-054 and sub-071 as well -> 69 analysed
+  fmri_exclude: [sub-056]
+
+fmri:
+  max_pause_s: 30            # a run with >= 30 s without a button press is left out
+  drop_duplicate_runs: true  # a run whose time series equals an earlier run of the same subject is left out
+  resample_hz: null          # fMRI is interpolated to this rate; null = the fNIRS sampling rate
+  nan_fill: 1.0e-18          # NaN fMRI samples are replaced by this in the VTC analysis
+
+# Smoothing of the variance time course (MATLAB: W = gausswin(20)/2; filtfilt(W, sum(W), VTC))
+vtc_smoothing:
+  window_trials: 20          # window length (trials, about 16 s)
+  gausswin_alpha: 2.5        # window SD = (20 - 1) / (2 * 2.5) = 3.8 trials

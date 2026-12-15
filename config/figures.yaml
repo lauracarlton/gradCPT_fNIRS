@@ -1,0 +1,17 @@
+figures:
+  permutations: 5000         # sign-flip permutations
+  p_sided: one               # one: H1 r > 0;  two: |r|
+  bootstrap: 5000            # bootstrap resamples of the 95 % CIs
+  seed: 42
+  er_window_peak: [6, 8]     # s, FIG4, FIG5b A, FIG7
+  er_window_recovery: [10, 12]   # s, FIG5b B, FIG7
+  vtc_lag_fmri: 6            # s, FIG3
+  vtc_lag_fnirs: 4           # s, FIG3
+  vtc_lags_tested: [1, 2, 3, 4, 5, 6]   # fNIRS lags of FIG3 C
+  example_subject: sub-656   # FIG2 A
+  example_run: '01'
+  er_cmap: jet               # evoked-response t-maps
+  tval_percentile: 99        # colour limit = this percentile of |t|, rounded to 0.1
+  fdr_alpha: 0.05            # FIG7
+  width_px: 6000             # compiled figure width
+  dpi: 300
