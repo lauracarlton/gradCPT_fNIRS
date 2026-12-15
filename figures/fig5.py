@@ -74,7 +74,7 @@ def block_5b(p, w, lims, letter, col_w, label_w, gap, fnt, fnt_bold, fnt_letter)
         parts.append(cb2)
 
     nulls = grid_row([fc.resize_w(image(p['null'][i]), NULL_WIDTH * col_w) for i in order], 'top')
-    nulls.paste(fc.vstack([fc.text_image(t, fnt_bold) for t in NULL_TITLE], 4, halign='left'), (0, 0))
+    nulls.paste(fc.vstack([fc.text_image(t, fnt_bold) for t in NULL_TITLE], round(0.4 * fnt_bold.size), halign='left'), (0, 0))
     parts.append(nulls)
     return fc.vstack(parts, gap, halign='left')
 
